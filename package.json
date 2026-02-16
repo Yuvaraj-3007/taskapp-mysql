@@ -1,0 +1,14 @@
+{
+  "name": "taskapp-mysql",
+  "version": "1.0.0",
+  "description": "Task Manager API - Node.js + MySQL (DevOps Practice)",
+  "author": "Yuvaraj Pandian",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "4.18.2",
+    "mysql2": "3.6.5"
+  }
+}

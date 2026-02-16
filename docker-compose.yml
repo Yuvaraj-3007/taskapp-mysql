@@ -1,0 +1,41 @@
+# ============================================
+# Docker Compose - Task Manager (MySQL)
+# Author: Yuvaraj Pandian
+# This runs: Node.js App + MySQL Database
+# ============================================
+
+services:
+  # --- Node.js Application ---
+  app:
+    build: .
+    ports:
+      - "4002:3000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - db
+    restart: always
+    networks:
+      - app-network
+
+  # --- MySQL Database ---
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass123
+      MYSQL_DATABASE: taskdb
+      MYSQL_USER: yuvaraj
+      MYSQL_PASSWORD: devops123
+    volumes:
+      - mysqldata:/var/lib/mysql
+    restart: always
+    networks:
+      - app-network
+
+# --- Named Volumes (data survives restarts) ---
+volumes:
+  mysqldata:
+
+# --- Network (app and db talk internally) ---
+networks:
+  app-network:
